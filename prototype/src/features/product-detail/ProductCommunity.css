@@ -7,3 +7,30 @@
 .product-community__questions details[open] .product-community__chevron { transform:rotate(180deg); }
 .product-community__questions summary:hover strong { color:var(--palette-red); }
 @media(max-width:767px){ .product-page-approved .product-community > header h2 { font-size:22px; line-height:29px; } }
+
+.product-community__overview {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.product-community__rating {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--palette-surface);
+}
+.product-community__rating > strong { font-size: 24px; }
+.product-community__rating > strong span { color: var(--palette-red); }
+.product-community__rating p { color: var(--palette-muted); font-size: 12px; }
+.product-community__rating-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 16px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.product-community__rating-row meter { width: 100%; }
+.product-community__rating-row meter::-webkit-meter-optimum-value { background: var(--palette-yellow); }
+@media (max-width: 767px) {
+  .product-community__overview { grid-template-columns: minmax(0, 1fr); }
+}

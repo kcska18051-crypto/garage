@@ -1,6 +1,6 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {productDetail} from '../../data/productDetailData'
-export function ProductSectionNav(){
+export function ProductSectionNav({purchase}:{purchase?:ReactNode}){
  const [active,setActive]=useState('description'),nav=useRef<HTMLElement>(null)
  useEffect(()=>{
   let frame=0
@@ -10,5 +10,5 @@ export function ProductSectionNav(){
   return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}
  },[])
  useEffect(()=>{const root=nav.current,link=root?.querySelector<HTMLElement>(`a[href="#${active}"]`);if(root&&link){const a=link.getBoundingClientRect(),b=root.getBoundingClientRect();if(a.left<b.left||a.right>b.right)root.scrollLeft+=a.left-b.left-12}},[active])
- return <nav ref={nav} className="product-anchor-nav" aria-label="Разделы товара">{productDetail.sections.map(section=><a key={section.id} href={`#${section.id}`} aria-current={active===section.id?'location':undefined} onClick={()=>setActive(section.id)}>{section.label}</a>)}</nav>
+ return <div className="product-section-bar"><nav ref={nav} className="product-anchor-nav" aria-label="Разделы товара">{productDetail.sections.map(section=><a key={section.id} href={`#${section.id}`} aria-current={active===section.id?'location':undefined} onClick={()=>setActive(section.id)}>{section.label}</a>)}</nav>{purchase}</div>
 }

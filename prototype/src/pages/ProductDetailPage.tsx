@@ -5,7 +5,7 @@ import {useProfile} from '../state/ProfileState'
 import {ProductRecentlyViewed} from '../features/product-detail/ProductRecentlyViewed'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { DemoLink as Link } from '../app/DemoLink'
-import { defaultOffer, findOffer, offerSelections, productDetail } from '../data/productDetailData'
+import { defaultOffer, findOffer, money, offerSelections, productDetail } from '../data/productDetailData'
 import { Breadcrumbs } from '../features/catalog/Breadcrumbs'
 import { ProductGallery } from '../features/product-detail/ProductGallery'
 import { ProductHeadingTools } from '../features/product-detail/ProductHeadingTools'
@@ -54,7 +54,14 @@ export function ProductDetailPage({ initialOfferId }: { initialOfferId?:string }
       <div className="product-identity"><Link className="product-identity__brand" to="/brand/remeza/">{productDetail.brand}</Link><ProductVariants groups={productDetail.variantGroups} selections={selections} offers={productDetail.offers} onChange={selectVariant} /><h2>Ключевые характеристики</h2><dl className="product-key-specs">{productDetail.keySpecs.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl><a className="product-all-specs" href="#characteristics">Все характеристики ↓</a></div>
       <ProductPurchase offer={offer} state={commercialState} onStateChange={setCommercialState} quantity={quantity} onQuantityChange={setQuantity} />
     </section>
-    <ProductSectionNav/>
+    <ProductSectionNav purchase={commercialState === 'available' && (
+      <div className="product-section-bar__purchase">
+        <strong>{money(offer.price)}</strong>
+        <button type="button" className="button button--dark" data-action-tone="purchase" onClick={() => commerce.addToCart(offer.id, quantity)}>
+          {commerce.cartIds.has(offer.id) ? 'В корзине' : 'Купить'}
+        </button>
+      </div>
+    )}/>
     <ProductSections offer={offer} />
     <ProductRecentlyViewed/>
     <ProductMobilePurchase offer={offer} state={commercialState} quantity={quantity} />

@@ -37,3 +37,10 @@
   .search-product-card__art img { max-width: 84px; max-height: 84px; }
   .search-product-card__price strong { font-size: 16px; }
 }
+
+@media (max-width: 767px) {
+  .app-shell .site-header .search-box--open > div {
+    margin-top: 10px;
+    height: calc(100dvh - 5rem);
+  }
+}

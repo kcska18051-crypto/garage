@@ -62,7 +62,6 @@ export function ProductPurchase({ offer, state, onStateChange, quantity, onQuant
         <span>MAX</span>
         <span>Telegram</span>
       </div>
-      <p>Ссылки на чаты пока уточняются.</p>
       <button className="button" type="button" onClick={() => setCallbackOpen(true)}>Заказать обратный звонок</button>
     </section>
     {callbackOpen && <ContactDialog mode="callback" onClose={() => setCallbackOpen(false)} />}

@@ -124,3 +124,19 @@ body .product-page-approved .product-purchase-shell > .rental-availability > but
   .product-section-bar__purchase { display: none; }
   .product-page-approved .product-content-section { padding-inline: 14px; }
 }
+
+.product-page-approved .product-mobile-purchase small {
+  font-size: 12px;
+  line-height: 18px;
+}
+.product-page-approved .product-mobile-purchase .button {
+  font-size: 13px;
+  line-height: 19px;
+}
+.product-page-approved .product-finance button {
+  overflow-wrap: anywhere;
+}
+
+.product-page-approved :is(.product-stock span, .product-community__review-meta time, .product-community__note) {
+  color: #595959;
+}

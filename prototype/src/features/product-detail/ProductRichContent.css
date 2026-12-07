@@ -140,3 +140,20 @@ body .product-page-approved .product-purchase-shell > .rental-availability > but
 .product-page-approved :is(.product-stock span, .product-community__review-meta time, .product-community__note) {
   color: #595959;
 }
+
+.product-manager-contact {
+  padding: 16px;
+  border: 1px solid var(--palette-border);
+  border-radius: 12px;
+  background: var(--palette-white);
+}
+.product-manager-contact h2 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; }
+.product-manager-contact__channels { display: flex; flex-wrap: wrap; gap: 8px; }
+.product-manager-contact__channels span {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--palette-surface);
+  font-size: 13px;
+}
+.product-manager-contact p { margin: 8px 0 12px; font-size: 12px; color: var(--palette-muted); }
+.product-manager-contact .button { width: 100%; white-space: normal; }

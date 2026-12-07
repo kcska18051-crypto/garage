@@ -1,3 +1,4 @@
+import { ContactDialog } from '../forms/ContactDialog'
 import { useState } from 'react'
 import { RentalAvailability } from '../services/RentalAvailability'
 import { money, productDetail, type ProductOffer } from '../../data/productDetailData'
@@ -29,6 +30,7 @@ export function GalleryPurchasePanel({ offer, state, quantity }: { offer: Produc
 export function ProductPurchase({ offer, state, onStateChange, quantity, onQuantityChange }: Props) {
   const commerce = useCommerce()
   const [feedback, setFeedback] = useState('')
+  const [callbackOpen, setCallbackOpen] = useState(false)
   const [proposalOpen, setProposalOpen] = useState(false)
   const current = stateMap[state]
   const saving = offer.oldPrice - offer.price
@@ -54,8 +56,16 @@ export function ProductPurchase({ offer, state, onStateChange, quantity, onQuant
     <div className="product-stock" aria-label="Наличие по городам">{current.stocks.map(([city, note]) => <div key={city}><strong className="product-stock__city">{city}</strong><span>{note}</span></div>)}</div>
     </div>
     <button className="product-purchase__proposal" type="button" onClick={() => setProposalOpen(true)}>Коммерческое предложение</button>
-    <details className="product-purchase__support"><summary>Нужна помощь с подбором?</summary>    <div className="product-help"><strong>Нужна помощь?</strong><p>Специалист поможет подобрать комплектацию.</p><div><button type="button" aria-label="Написать в Telegram" onClick={() => setFeedback('Telegram показан в демонстрационном режиме.')}>TG</button><button type="button" aria-label="Написать в WhatsApp" onClick={() => setFeedback('WhatsApp показан в демонстрационном режиме.')}>WA</button><button type="button" aria-label="Заказать звонок" onClick={() => setFeedback('Обратный звонок подготовлен.')}>☎</button></div></div>
-</details>
+    <section className="product-manager-contact" aria-labelledby="product-manager-title">
+      <h2 id="product-manager-title">Связаться с менеджером</h2>
+      <div className="product-manager-contact__channels" aria-label="Мессенджеры">
+        <span>MAX</span>
+        <span>Telegram</span>
+      </div>
+      <p>Ссылки на чаты пока уточняются.</p>
+      <button className="button" type="button" onClick={() => setCallbackOpen(true)}>Заказать обратный звонок</button>
+    </section>
+    {callbackOpen && <ContactDialog mode="callback" onClose={() => setCallbackOpen(false)} />}
     <details className="product-purchase__demo"><summary>Состояния товара · демонстрация</summary>    <div className="product-state-switch" role="group" aria-label="Демонстрация статуса товара">
       <span>Показать состояние</span><div>{(Object.keys(stateMap) as CommercialState[]).map((key) => <button type="button" key={key} aria-label={stateMap[key].switchLabel ?? stateMap[key].label} aria-pressed={state === key} onClick={() => { onStateChange(key); setFeedback('') }}>{stateMap[key].switchLabel ?? stateMap[key].label}</button>)}</div>
     </div>

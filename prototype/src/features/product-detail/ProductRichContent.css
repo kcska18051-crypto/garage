@@ -126,11 +126,11 @@ body .product-page-approved .product-purchase-shell > .rental-availability > but
 }
 
 .product-page-approved .product-mobile-purchase small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 18px;
 }
 .product-page-approved .product-mobile-purchase .button {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 19px;
 }
 .product-page-approved .product-finance button {
@@ -153,7 +153,14 @@ body .product-page-approved .product-purchase-shell > .rental-availability > but
   padding: 5px 10px;
   border-radius: 6px;
   background: var(--palette-surface);
-  font-size: 13px;
+  font-size: 14px;
 }
 .product-manager-contact__channels { margin-bottom: 12px; }
 .product-manager-contact .button { width: 100%; white-space: normal; }
+.product-page-approved .product-hero > * { min-width: 0; }
+.product-page-approved .product-section-bar .product-anchor-nav a { font-size: 14px; }
+.product-page-approved .product-spec-groups > article { min-width: 0; }
+.product-page-approved .product-spec-groups :is(dt, dd) { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .product-page-approved .product-spec-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
